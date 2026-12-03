@@ -9,7 +9,7 @@ Overview
 ---
 In my [previous post](/en/posts/single-key-zmk-poc/), I tried out the XIAO nRF52840 and ZMK with a single switch, and ended by saying I'd move on to designing a wireless keyboard. That keyboard is "Opto", a split wireless keyboard, and as of v0.2.1 both halves are assembled and working together as a keyboard.
 
-This post gives an overview of Opto as of v0.2.1. The exact dimensions and the reasoning behind each decision are in the design note in the repository ([docs/v0.2.1.md](https://github.com/hhiroshell/optokbd/blob/v0.2.1/docs/v0.2.1.md), in Japanese), so here I'll pick out the highlights.
+This post gives an overview of Opto v0.2.1. The exact dimensions and the reasoning behind each decision are in the design note in the repository ([docs/v0.2.1.md](https://github.com/hhiroshell/optokbd/blob/v0.2.1/docs/v0.2.1.md), in Japanese), so here I'll pick out the highlights.
 
 <!-- Photo: same as /images/optokbd-v0-2-1-01.jpg in the Japanese post (both halves on the desk) -->
 
@@ -32,17 +32,6 @@ Opto draws heavily on foostan's [Cornelius](https://github.com/foostan/cornelius
 <!-- Photo: same as /images/optokbd-v0-2-1-02.jpg (one half from directly above) -->
 
 <!-- Photo: same as /images/optokbd-v0-2-1-03.jpg (one half from the side) -->
-
-
-How it got here
----
-| Version | When | What |
-|---|---|---|
-| v0.1.0 | September 2026 | A prototype with a FreeCAD case and wired PCBs |
-| v0.2.0 | November 13, 2026 | Went wireless. Rebuilt the case in build123d; assembled and tested the left half |
-| v0.2.1 | November 29, 2026 | Assembled the right half too. Built-in weights, a stick for the reset button, and reworked floor foam |
-
-<!-- Photo (if available): same as /images/optokbd-v0-2-1-04.jpg (v0.1.0 next to v0.2.1) -->
 
 
 How it's put together
@@ -68,22 +57,24 @@ A few points worth calling out:
 **Two PCBs**
 The switches' sockets and diodes sit on the matrix PCB, while the XIAO and the battery connector sit on a separate controller PCB. The two are connected by an 11-pin JST SH cable (50 mm). The controller PCB is mounted on the lid, and sits in a bay below the bottom case's floor. The controller PCB and the switch plate are shared between both hands; the right hand uses the same plate flipped over.
 
-**Gasket mount**
+**Gasket mount and foam**
 The switch plate has four tabs, each sandwiched between 3 mm gaskets above and below. Together with the plate they're squeezed into a 6.5 mm gap, which compresses the gaskets by about 18%. There's 3 mm foam between the plate and the matrix PCB. The 2 mm foam under the PCB doesn't normally touch the board; it only catches the PCB when it flexes a lot.
 
+The foam and the gaskets are cut from PORON by Yushakobo's laser cutting service. The floor foam has cutouts around the sockets and the inter-board cable's connector, so it tends to end up with lots of thin strips. To keep it from tearing and make it easy to cut, the cut file uses no curves, and the remaining foam is at least 2 mm wide between the key cutouts and at least 1.3 mm everywhere else.
+
 **Weights inside the case**
-There are pockets on both sides of the bay in the bottom case, holding weights. The weights are stick-on steel wheel balance weights for cars (5 g each).
+There are pockets on both sides of the bay in the bottom case, holding weights. The weights are stick-on steel wheel balance weights for cars (5 g each). The actual weights measured 11.6 × 19.2 × 3.9 mm (tape included), a bit bigger than the nominal 11 × 19 × 4 mm, so the pockets are built to the measured size. Each pocket holds four: three in a row front to back, with a fourth stacked on the rearmost one, where the floor is highest (a 2 × 2 arrangement didn't leave enough wall outside the pocket). The pockets are closed from above with separately printed lids and spacers, glued in place.
 
 <!-- TODO: a word on how the weights changed the feel or stability -->
+
+<!-- Photo: same as /images/optokbd-v0-2-1-04.jpg (bottom case with the weights in, before the lids go on) -->
 
 <!-- Photo: same as /images/optokbd-v0-2-1-05.jpg (all the parts laid out in the order of the exploded view) -->
 
 
 The case is written as code in build123d
 ---
-In v0.1.0 I designed the case in FreeCAD, but from v0.2.0 on I rebuilt it in [build123d](https://github.com/gumyr/build123d), a Python library for writing CAD models. The case code is now about 4,000 lines of Python.
-
-<!-- TODO: a word on why you moved from FreeCAD to build123d, if you'd like -->
+The case is designed in [build123d](https://github.com/gumyr/build123d), a Python library for writing CAD models. The case code is about 4,000 lines of Python.
 
 **Everything starts from the switch plate's DXF**
 The plan coordinates are taken straight from the switch plate's DXF (`plate/plate_left.dxf`), and every plan shape of the case is made by offsetting the plate outline edge by edge. The PCB outlines and the foam cut files come out of the same code, so when the plate's shape changes, everything else is regenerated to match.
@@ -150,7 +141,7 @@ Before landing on this, I tried and dropped a flexing latch (couldn't print it p
 The inter-board cable has some slack so the lid can be removed. The extra length is coiled sideways in a groove in the bottom case, with a lip at the front of the groove that keeps it from floating up. There's a ramp below the groove that pushes a sagging cable back into the groove as the lid closes.
 
 **A stick for the reset button**
-As I wrote in the [previous post](/en/posts/single-key-zmk-poc/), flashing firmware to the XIAO means double-pressing its reset button to enter the bootloader. In Opto, though, the XIAO is hidden under the bay ceiling, so in v0.2.1 I widened the ceiling's opening over the button and 3D-printed a stick for pressing it. Put the stick into the opening and push it into the corner, and its tip lands right above the button. Even when you push it all the way down, the tip stops 0.3 mm above the XIAO's board.
+As I wrote in the [previous post](/en/posts/single-key-zmk-poc/), flashing firmware to the XIAO means double-pressing its reset button to enter the bootloader. In Opto, though, the XIAO is hidden under the bay ceiling, so the ceiling's opening extends over the button, and there's a 3D-printed stick for pressing it. Put the stick into the opening and push it into the corner, and its tip lands right above the button. Even when you push it all the way down, the tip stops 0.3 mm above the XIAO's board.
 
 <!-- Photo: same as /images/optokbd-v0-2-1-08.jpg (the bay with the lid off) -->
 
@@ -170,33 +161,10 @@ A few printing tricks:
 <!-- Photo: same as /images/optokbd-v0-2-1-10.jpg (the top case fresh off the printer, with the brim ears) -->
 
 
-What changed in v0.2.1
----
-After assembling the left half in v0.2.0, I changed the following by v0.2.1.
-
-**Weight pockets**
-I added pockets on both sides of the bay, each holding four weights. The actual weights measured 11.6 × 19.2 × 3.9 mm (tape included), a bit bigger than the nominal 11 × 19 × 4 mm, so the pockets are built to the measured size. A 2 × 2 arrangement didn't leave enough wall outside one of the pockets, so the weights sit three in a row front to back, with a fourth stacked on the rearmost one, where the floor is highest. The pockets are closed from above with separately printed lids and spacers, glued in place.
-
-**Access to the XIAO's reset button**
-The widened ceiling opening and the stick described above.
-
-**Reworked floor foam** ([#1](https://github.com/hhiroshell/optokbd/issues/1))
-The v0.2.0 floor foam was joined by thin strips that tore easily and were hard to cut. I removed all the curves from the cut file and made the remaining foam at least 2 mm wide between the key cutouts and at least 1.3 mm everywhere else. I also matched the socket cutouts to the actual socket (an L-shaped body).
-
-**Small fixes**
-- Narrowed the wide part at the front of the cable groove from 27 mm to 23.5 mm
-- Widened the gap around the plate tabs in the top case's pockets from 0.25 mm to 0.35 mm per side (the tabs were hitting)
-
-**Assembled the right half**
-I built the right half too, and confirmed that both halves work together as a keyboard.
-
-<!-- Photo: same as /images/optokbd-v0-2-1-11.jpg (bottom case with the weights in, before the lids go on) -->
-
-
 Open issues and what's next
 ---
-- The inter-board cable (JST SH) is stiff and awkward, which makes the lid hard to close ([#2](https://github.com/hhiroshell/optokbd/issues/2)). I plan to tackle this in v0.3.0
-- I haven't checked the reworked floor foam in real life yet
+- The inter-board cable (JST SH) is stiff and awkward, which makes the lid hard to close ([#2](https://github.com/hhiroshell/optokbd/issues/2)). I plan to tackle this in the next version, v0.3.0
+- I haven't yet checked real floor foam cut from the current cut file
 - The right-hand weights sit about 15 mm from the XIAO, so I want to check whether the Bluetooth range has dropped
 
 <!-- TODO: teaser for the post about working with Claude Code. Please check the wording -->
